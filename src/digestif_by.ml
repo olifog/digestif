@@ -1,5 +1,10 @@
 include Bytes
 
+(* OxCaml compat: Bytes.blit has local annotations that prevent
+   passing it as a first-class function to feed. Shadow with a
+   non-local wrapper. *)
+let blit src src_off dst dst_off len = Bytes.blit src src_off dst dst_off len
+
 external unsafe_get_32 : t -> int -> int32 = "%caml_bytes_get32u"
 external unsafe_get_64 : t -> int -> int64 = "%caml_bytes_get64u"
 
